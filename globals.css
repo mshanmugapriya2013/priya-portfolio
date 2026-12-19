@@ -1,0 +1,100 @@
+:root {
+  --ink: #12261f;
+  --paper: #edf1ee;
+  --chalk: #fbfcfb;
+  --cobalt: #2747c9;
+  --mist: #c5d0c9;
+  --muted: #4a5d55;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+a { color: var(--cobalt); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--chalk); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+.wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+.hero { background: var(--ink); color: var(--chalk); padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 5rem); }
+.role { font-family: var(--sans); font-size: 1.125rem; margin: 0 0 1rem; color: #b9c9c0; }
+h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(3rem, 12vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.75rem;
+}
+.lede { max-width: 36rem; font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin: 0 0 1.75rem; line-height: 1.45; }
+.mail { font-family: var(--sans); color: var(--chalk); font-size: 1.125rem; }
+
+section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--mist); }
+main section:first-child { border-top: 0; }
+h2 { font-family: var(--sans); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 1.5rem; }
+h3 { font-family: var(--sans); font-size: 1.125rem; font-weight: 600; margin: 0 0 0.25rem; }
+h4 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; margin: 0 0 0.25rem; }
+p { margin: 0 0 1rem; }
+.prose { max-width: 38rem; }
+.sub { margin-top: 2rem; }
+.two { display: grid; grid-template-columns: 1fr; gap: 0.5rem 3rem; }
+@media (min-width: 52rem) { .two { grid-template-columns: 14rem 1fr; } .two h2 { margin-bottom: 0; } }
+
+/* Timeline: the one memorable element */
+.ruler-section { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.scroll { overflow-x: auto; padding: 0.5rem 0 0.5rem; margin-inline: -0.25rem; }
+.ruler { position: relative; min-width: 46rem; padding: 0 5.5rem 0 5.5rem; }
+.row { position: relative; height: 3.75rem; }
+.row-name { position: absolute; left: -5.5rem; top: 0.9rem; font-family: var(--sans); font-size: 0.95rem; color: var(--muted); }
+.mark { position: absolute; top: 0; transform: translateX(-0.5rem); }
+.mark i { display: block; width: 1rem; height: 1rem; border-radius: 50%; background: var(--cobalt); margin-top: 0.5rem; }
+.mark b { position: absolute; top: 1.7rem; left: 0; white-space: nowrap; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; }
+.mark.end { transform: translateX(-0.5rem); }
+.mark.end i { background: var(--paper); border: 3px solid var(--cobalt); }
+.mark.end b { left: auto; right: -0.5rem; }
+.row-work { height: 3.5rem; }
+.bar {
+  position: absolute; top: 0.5rem; height: 2.5rem;
+  background: var(--ink); color: var(--chalk);
+  display: flex; align-items: center; padding: 0 0.75rem; overflow: hidden;
+  transform-origin: left center;
+  animation: grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+}
+.bar b { font-family: var(--sans); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+.axis { position: relative; height: 2rem; border-top: 2px solid var(--ink); margin-top: 0.5rem; }
+.axis span { position: absolute; top: 0.35rem; transform: translateX(-50%); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+.axis span::before { content: ""; position: absolute; left: 50%; top: -0.55rem; height: 0.5rem; border-left: 2px solid var(--ink); }
+.note { font-size: 0.95rem; color: var(--muted); margin: 0.75rem 0 0; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 1.0625rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--mist); }
+thead th { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); font-weight: 500; border-bottom: 2px solid var(--ink); }
+tbody th { font-family: var(--sans); font-weight: 700; }
+
+.jobs, .plain, .venues { list-style: none; margin: 0; padding: 0; }
+.jobs li { margin-bottom: 1.25rem; }
+.jobs p { margin: 0; }
+.plain li { margin-bottom: 0.5rem; max-width: 38rem; }
+.proj { margin-bottom: 1.5rem; max-width: 40rem; }
+.proj p { margin: 0; }
+.venues li { margin-top: 0.4rem; color: var(--muted); font-size: 1.0625rem; }
+
+.skills { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2.5rem; }
+.skills dt { font-family: var(--sans); font-weight: 600; font-size: 1.0625rem; }
+.skills dd { margin: 0.1rem 0 0; }
+
+.foot { background: var(--ink); color: var(--chalk); padding: 2.5rem 0; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; font-family: var(--sans); }
+.foot p { margin: 0; }
+.foot a { color: var(--chalk); }
